@@ -1,0 +1,146 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+data = pd.read_csv(
+"carbon.csv"
+)
+
+print(data.head())
+
+print(data.columns)
+
+print(data.isnull().sum())
+
+print(data.describe())
+
+carbon = data[
+"Carbon_Emission_tCO2e"
+]
+
+print(
+"Mean:",
+carbon.mean()
+)
+
+print(
+"Median:",
+carbon.median()
+)
+
+print(
+"Maximum:",
+carbon.max()
+)
+
+print(
+"Minimum:",
+carbon.min()
+)
+
+# Histogram
+
+plt.hist(carbon)
+
+plt.title(
+"Histogram"
+)
+
+plt.show()
+
+# Scatter Plot
+
+plt.scatter(
+
+data["Temperature"],
+
+data[
+"Carbon_Emission_tCO2e"
+]
+
+)
+
+plt.title(
+"Scatter Plot"
+)
+
+plt.show()
+
+# Line Plot
+
+plt.plot(
+
+data[
+"Carbon_Emission_tCO2e"
+]
+
+)
+
+plt.title(
+"Line Plot"
+)
+
+plt.show()
+
+# Bar Plot
+
+data[
+"Industry_Sector"
+].value_counts().plot(
+kind="bar"
+)
+
+plt.title(
+"Bar Plot"
+)
+
+plt.show()
+
+# Heatmap
+
+corrTable = data.corr(
+numeric_only=True
+)
+
+sns.heatmap(
+
+corrTable,
+
+annot=True
+
+)
+
+plt.show()
+
+# Box Plot
+
+sns.boxplot(
+
+x="Industry_Sector",
+
+y="Carbon_Emission_tCO2e",
+
+data=data
+
+)
+
+plt.show()
+
+# Pair Plot
+
+sns.pairplot(
+
+data[[
+"Temperature",
+
+"Carbon_Emission_tCO2e",
+
+"Production_Output_Units"
+
+]]
+
+)
+
+plt.show()
+
+print("Finished")
